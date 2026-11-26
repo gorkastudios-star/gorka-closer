@@ -88,7 +88,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#FFFFFF 20%,#A1A1AA 10
 .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;background:#0b0b0e}
 .video .in{z-index:1;justify-content:flex-start;gap:12px;transition:opacity .6s var(--ease)}
 .video .in::before{content:"";flex:0 0 48%}
-.video small{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.video small{text-shadow:0 1px 10px rgba(0,0,0,.8);white-space:nowrap}
 .video.playing .in{opacity:0}
 .video[aria-disabled="true"]{pointer-events:auto}
 .video[aria-disabled="true"] .play::after{animation:none;opacity:.25}
