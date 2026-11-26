@@ -228,7 +228,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#FFFFFF 20%,#A1A1AA 10
 <script>
 (function(){
   var VIDEO_URL = "";   // enlace de YouTube (oculto)
-  var AGENDA_URL = "";  // enlace de cal.com
+  var AGENDA_URL = "https://cal.com/gorka-legina-vdmawo/llamada";  // enlace de cal.com
   function on(id, url){ if (!/^https:\/\//.test(url)) return false; var a = document.getElementById(id); a.href = url; a.removeAttribute("aria-disabled"); return true; }
   if (on("video", VIDEO_URL)) document.getElementById("video-sub").textContent = "Ver mi presentación · 60 segundos";
   on("agenda", AGENDA_URL); on("agenda-mini", AGENDA_URL);
