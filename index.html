@@ -233,6 +233,18 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#FFFFFF 20%,#A1A1AA 10
   if (on("video", VIDEO_URL)) document.getElementById("video-sub").textContent = "Ver mi presentación · 60 segundos";
   on("agenda", AGENDA_URL); on("agenda-mini", AGENDA_URL);
 
+  /* Calendario de cal.com abierto encima de la página (sin salir de ella). Si el script no carga, el botón abre cal.com en otra pestaña. */
+  (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; var sc = d.createElement("script"); sc.src = A; sc.onload = function(){ cal.ready = true; }; d.head.appendChild(sc); cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "llamada", { origin: "https://app.cal.com" });
+  Cal.ns.llamada("ui", { theme: "dark", layout: "month_view", hideEventTypeDetails: false, cssVarsPerTheme: { dark: { "cal-brand": "#E3BE6A" } } });
+  ["agenda", "agenda-mini"].forEach(function(id){
+    var a = document.getElementById(id);
+    a.setAttribute("data-cal-link", "gorka-legina-vdmawo/llamada");
+    a.setAttribute("data-cal-namespace", "llamada");
+    a.setAttribute("data-cal-config", '{"layout":"month_view","theme":"dark"}');
+    a.addEventListener("click", function(e){ if (window.Cal && window.Cal.ready) e.preventDefault(); });
+  });
+
   var stage = document.getElementById("stage"), head = document.getElementById("head"), hint = document.getElementById("hint"),
       silk = document.getElementById("silk"), last = document.getElementById("last"),
       panels = [].slice.call(document.querySelectorAll(".panel")), dots = [].slice.call(document.querySelectorAll("#dots i"));
